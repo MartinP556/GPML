@@ -1,0 +1,17 @@
+#!/bin/bash
+#SBATCH --account=no-project
+#SBATCH --qos=standard
+#SBATCH --partition=standard
+#SBATCH --job-name=myRarray
+#SBATCH --mem=5G
+#SBATCH -o %A_%a.out
+#SBATCH -e %A_%a.err
+#SBATCH --time=400:00
+
+# Performs ERA5 processing
+
+module load jaspy
+source /apps/jasmin/jaspy/miniforge_envs/jaspy3.12/mf3-25.3.0-3/etc/profile.d/conda.sh
+conda activate glam_parti_hifi
+python ERA_download_temp_process.py
+
